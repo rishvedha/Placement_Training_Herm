@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Learning Platform</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- Curriculum CSS -->
+    <link rel="stylesheet" href="css/curriculum.css">
+    <link rel="stylesheet" href="css/quiz.css">
+</head>
+
+<body>
+
+    <!-- ================= COURSE HEADER ================= -->
+
+    <header id="course-header">
+
+        <!-- Dashboard Navigation -->
+        <a href="#" id="dashboard-link">
+            &larr; Back to Dashboard
+        </a>
+
+        <!-- Course Information -->
+        <section class="course-heading">
+
+            <h1 id="course-title">Python Programming</h1>
+
+            <p id="course-description">
+                Learn programming through structured lessons,
+                practical examples and assessments.
+            </p>
+
+            <div class="course-info">
+
+                <span class="level-badge" id="course-level">
+                    Beginner
+                </span>
+
+                <span id="chapter-count">5 Chapters</span>
+
+                <span id="lesson-count">15 Lessons</span>
+
+                <span id="quiz-count">1 Quiz</span>
+
+            </div>
+
+        </section>
+
+        <!-- Course Progress -->
+        <section class="progress-section">
+
+            <div class="progress-heading">
+
+                <h3>Course Progress</h3>
+
+                <span id="progress-percentage">0%</span>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div id="progress-fill"></div>
+
+            </div>
+
+            <p id="completed-count">
+                0 of 15 lessons completed
+            </p>
+
+        </section>
+
+    </header>
+
+
+    <!-- ================= MAIN LEARNING AREA ================= -->
+
+    <main class="learning-layout">
+
+        <!-- LEFT: LESSON CONTENT -->
+
+        <section id="lesson-area">
+
+            <!-- Video Player -->
+            <div id="video-container">
+
+                <!-- Video will be loaded using JavaScript -->
+
+            </div>
+
+
+            <!-- Lesson Details and Tabs -->
+            <div id="lesson-details">
+
+                <!-- Lesson title, metadata, tabs and content
+                     will be rendered using JavaScript -->
+
+            </div>
+
+
+            <!-- Previous / Next Lesson -->
+            <div id="lesson-navigation">
+
+                <!-- Navigation buttons will be rendered
+                     using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: COURSE CURRICULUM -->
+
+        <aside id="curriculum-sidebar">
+
+            <!-- Chapters and lessons will be rendered
+                 using curriculum.js -->
+
+        </aside>
+
+    </main>
+
+
+    <!-- ================= CERTIFICATE SECTION ================= -->
+
+    <section id="certificate-section" hidden>
+
+        <div class="certificate-content">
+
+            <h2>Course Completed!</h2>
+
+            <p>
+                You have successfully completed all lessons
+                and passed the final quiz.
+            </p>
+
+            <button id="download-certificate">
+                Download Certificate
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= JAVASCRIPT FILES ================= -->
+
+    <script src="js/course-data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/curriculum.js"></script>
+
+</body>
+
+</html>

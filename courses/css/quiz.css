@@ -1,0 +1,126 @@
+    #final-quiz-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 9999;
+    }
+
+    #final-quiz-box {
+        width: 100%;
+        max-width: 620px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #FFFFFF;
+        border-radius: 12px;
+        padding: 28px;
+        color: #183153;
+    }
+
+    .quiz-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .quiz-top h2 {
+        font-size: 21px;
+    }
+
+    .quiz-close {
+        border: none;
+        background: transparent;
+        font-size: 24px;
+        cursor: pointer;
+        color: #64748B;
+    }
+
+    .quiz-progress {
+        height: 7px;
+        background: #E2E8F0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .quiz-progress-fill {
+        height: 100%;
+        background: #2563EB;
+        transition: width 0.2s ease;
+    }
+
+    .quiz-question {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .quiz-option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px;
+        margin-bottom: 10px;
+        border: 1px solid #E2E8F0;
+        border-radius: 7px;
+        background: #FFFFFF;
+        color: #334155;
+        cursor: pointer;
+    }
+
+    .quiz-option:hover {
+        background: #F8FAFC;
+    }
+
+    .quiz-option.selected {
+        border-color: #2563EB;
+        background: #EDE9FE;
+        color: #2563EB;
+    }
+
+    .quiz-next {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 7px;
+        background: #2563EB;
+        color: #FFFFFF;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .quiz-next:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .quiz-result {
+        text-align: center;
+        padding: 25px 5px;
+    }
+
+    .quiz-result h2 {
+        margin-bottom: 12px;
+    }
+
+    .quiz-result p {
+        color: #64748B;
+        margin-bottom: 20px;
+    }
+
+    .quiz-result button {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 7px;
+        background: #2563EB;
+        color: white;
+        cursor: pointer;
+    }
+
+.quiz-review { text-align: left; margin: 0 0 20px 20px; line-height: 1.6; }
