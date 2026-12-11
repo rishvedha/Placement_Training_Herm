@@ -1,0 +1,289 @@
+
+/* =========================================
+   COURSE CURRICULUM SIDEBAR
+========================================= */
+
+#curriculum-sidebar {
+    width: 100%;
+    max-height: 780px;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+/* Sidebar Heading */
+
+.curriculum-header {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.curriculum-header h2 {
+    font-size: 18px;
+    color: #183153;
+    margin-bottom: 4px;
+}
+
+.curriculum-header p {
+    font-size: 12px;
+    color: #64748B;
+}
+
+
+/* =========================================
+   CHAPTER SECTION
+========================================= */
+
+.curriculum-chapter {
+    margin-bottom: 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Chapter Heading */
+
+.chapter-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 12px;
+    background-color: #FFFFFF;
+    border: none;
+    text-align: left;
+    color: #183153;
+    transition: background-color 0.2s ease;
+}
+
+.chapter-header:hover {
+    background-color: #F8FAFC;
+}
+
+.chapter-title {
+    font-size: 13px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.chapter-meta {
+    font-size: 11px;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.chapter-arrow {
+    font-size: 12px;
+    color: #64748B;
+    transition: transform 0.2s ease;
+}
+
+.curriculum-chapter.open .chapter-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   LESSON LIST
+========================================= */
+
+.chapter-lessons {
+    display: none;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+}
+
+.curriculum-chapter.open .chapter-lessons {
+    display: block;
+}
+
+.curriculum-lesson {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #F1F5F9;
+    background-color: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.curriculum-lesson:last-child {
+    border-bottom: none;
+}
+
+.curriculum-lesson:hover {
+    background-color: #F8FAFC;
+}
+
+
+/* Lesson Status Icon */
+
+.lesson-status {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #CBD5E1;
+    border-radius: 50%;
+    color: #64748B;
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+.curriculum-lesson.completed .lesson-status {
+    background-color: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+
+/* Lesson Information */
+
+.lesson-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-name {
+    display: block;
+    font-size: 12px;
+    color: #334155;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.lesson-duration {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+
+/* Selected Lesson */
+
+.curriculum-lesson.active {
+    background-color: #EDE9FE;
+    border-left: 3px solid #2563EB;
+    padding-left: 9px;
+}
+
+.curriculum-lesson.active .lesson-name {
+    color: #2563EB;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   CHAPTER PROGRESS
+========================================= */
+
+.chapter-progress {
+    font-size: 10px;
+    color: #64748B;
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   FINAL QUIZ SECTION
+========================================= */
+
+.curriculum-quiz {
+    margin-top: 18px;
+    padding: 15px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.quiz-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+}
+
+.quiz-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #EDE9FE;
+    color: #2563EB;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.quiz-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #183153;
+}
+
+.quiz-description {
+    font-size: 11px;
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+.quiz-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.quiz-button:hover {
+    background-color: #1D4ED8;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+#curriculum-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+#curriculum-sidebar::-webkit-scrollbar-track {
+    background-color: #F8FAFC;
+}
+
+#curriculum-sidebar::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    #curriculum-sidebar {
+        position: static;
+        max-height: 550px;
+    }
+
+}
