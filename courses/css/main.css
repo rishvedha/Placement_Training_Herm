@@ -1,0 +1,561 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --page-bg: #F5F3FF;
+    --card-bg: #FFFFFF;
+    --primary-blue: #2563EB;
+    --navy: #183153;
+    --light-lavender: #EDE9FE;
+    --border-color: #E2E8F0;
+    --text-color: #475569;
+    --muted-text: #64748B;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--navy);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   2. COURSE HEADER
+========================================= */
+
+#course-header {
+    width: 100%;
+    padding: 24px 5%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Dashboard Link */
+
+#dashboard-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    transition: color 0.2s ease;
+}
+
+#dashboard-link:hover {
+    color: var(--navy);
+}
+
+
+/* =========================================
+   3. COURSE INFORMATION
+========================================= */
+
+.course-heading {
+    margin-bottom: 22px;
+}
+
+.course-heading h1 {
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.course-heading p {
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-bottom: 14px;
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.level-badge {
+    background-color: var(--light-lavender);
+    color: var(--primary-blue);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   4. COURSE PROGRESS
+========================================= */
+
+.progress-section {
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.progress-heading h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+#progress-percentage {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary-blue);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#completed-count {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+
+/* =========================================
+   5. MAIN LEARNING LAYOUT
+========================================= */
+
+.learning-layout {
+    width: 90%;
+    max-width: 1500px;
+    margin: 28px auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+
+#lesson-area {
+    min-width: 0;
+}
+
+
+/* =========================================
+   6. VIDEO PLAYER CONTAINER
+========================================= */
+
+#video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #182230;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-placeholder {
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+}
+
+.video-placeholder h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.video-placeholder p {
+    font-size: 13px;
+    color: #CBD5E1;
+}
+
+
+/* =========================================
+   7. LESSON DETAILS
+========================================= */
+
+#lesson-details {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 24px;
+}
+
+.lesson-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted-text);
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   8. LESSON TABS
+========================================= */
+
+.lesson-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.lesson-tab {
+    background: none;
+    border: none;
+    padding: 12px 2px;
+    color: var(--muted-text);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+}
+
+.lesson-tab:hover {
+    color: var(--primary-blue);
+}
+
+.lesson-tab.active {
+    color: var(--primary-blue);
+    border-bottom-color: var(--primary-blue);
+}
+
+
+/* =========================================
+   9. LESSON CONTENT
+========================================= */
+
+.lesson-content {
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lesson-content h2 {
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.lesson-content h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin: 20px 0 8px;
+}
+
+.lesson-content p {
+    margin-bottom: 14px;
+}
+
+.lesson-content ul,
+.lesson-content ol {
+    padding-left: 22px;
+    margin-bottom: 16px;
+}
+
+.lesson-content li {
+    margin-bottom: 6px;
+}
+
+
+/* =========================================
+   10. CODE EXAMPLES
+========================================= */
+
+.code-example {
+    background-color: #F8FAFC;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.code-example pre {
+    padding: 18px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #183153;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+
+/* =========================================
+   11. NOTES AND RESOURCES
+========================================= */
+
+.notes-content,
+.resources-content {
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.resources-content a {
+    display: inline-block;
+    color: var(--primary-blue);
+    text-decoration: none;
+    margin: 6px 0;
+}
+
+.resources-content a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   12. LESSON NAVIGATION
+========================================= */
+
+#lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 35px;
+}
+
+.lesson-nav-btn {
+    padding: 11px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background-color: var(--card-bg);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.lesson-nav-btn:hover:not(:disabled) {
+    background-color: var(--light-lavender);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.lesson-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lesson-nav-btn.next {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #FFFFFF;
+}
+
+.lesson-nav-btn.next:hover:not(:disabled) {
+    background-color: #1D4ED8;
+}
+
+
+/* =========================================
+   13. CERTIFICATE SECTION
+========================================= */
+
+#certificate-section {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+}
+
+#certificate-section[hidden] {
+    display: none;
+}
+
+.certificate-content h2 {
+    font-size: 25px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.certificate-content p {
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-bottom: 20px;
+}
+
+#download-certificate {
+    background-color: var(--primary-blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#download-certificate:hover {
+    background-color: #1D4ED8;
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .learning-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+    }
+
+    #course-header {
+        padding: 22px 4%;
+    }
+
+    .learning-layout {
+        width: 92%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .learning-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #curriculum-sidebar {
+        width: 100%;
+    }
+
+    .course-heading h1 {
+        font-size: 24px;
+    }
+
+    #lesson-details {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #course-header {
+        padding: 18px 5%;
+    }
+
+    .course-heading h1 {
+        font-size: 21px;
+    }
+
+    .course-info {
+        gap: 10px;
+    }
+
+    .lesson-title {
+        font-size: 19px;
+    }
+
+    .lesson-tabs {
+        gap: 18px;
+    }
+
+    .lesson-tab {
+        font-size: 13px;
+    }
+
+    #lesson-navigation {
+        gap: 8px;
+    }
+
+    .lesson-nav-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   YOUTUBE VIDEO PLAYER
+========================================= */
+
+.youtube-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000000;
+}
+
+.youtube-video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Keep local MP4 videos consistent */
+
+#video-container video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #000000;
+}
+
+/* Polish */
+a:focus-visible, button:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
