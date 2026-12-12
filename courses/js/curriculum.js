@@ -153,24 +153,33 @@ function renderCurriculum() {
 
     /* Final quiz */
 
+    const quizPassed = progress.quizPassed === true;
+    const quizScore = progress.quizScore;
+
     curriculumHTML += `
 
-        <div class="curriculum-quiz">
+        <div class="curriculum-quiz ${quizPassed ? "completed" : ""}">
 
             <div class="quiz-heading">
 
                 <div class="quiz-icon">
-                    &#9998;
+                    ${quizPassed ? "&#10003;" : "&#9998;"}
                 </div>
 
                 <span class="quiz-title">
                     Final Course Quiz
                 </span>
 
+                ${quizPassed
+                    ? '<span class="quiz-status completed">Completed</span>'
+                    : ""}
+
             </div>
 
             <p class="quiz-description">
-                Test your knowledge of all five chapters.
+                ${quizPassed
+                    ? `Passed with ${escapeHTML(String(quizScore ?? 0))} correct answers`
+                    : "Test your knowledge of all five chapters."}
             </p>
 
             <button
@@ -178,7 +187,7 @@ function renderCurriculum() {
                 class="quiz-button"
                 id="open-final-quiz">
 
-                Start Final Quiz
+                ${quizPassed ? "Quiz Completed" : "Start Final Quiz"}
 
             </button>
 
@@ -198,6 +207,9 @@ function renderCurriculum() {
     if (remaining > 0) {
         finalButton.disabled = true;
         finalButton.textContent = `Complete ${remaining} more to unlock`;
+    }
+    else if (quizPassed) {
+        finalButton.disabled = true;
     }
 
     attachCurriculumEvents();
@@ -319,6 +331,12 @@ window.addEventListener("currentLessonChanged", function (event) {
 ========================================= */
 
 window.addEventListener("lessonCompletionChanged", function () {
+
+    renderCurriculum();
+
+});
+
+window.addEventListener("quizCompleted", function () {
 
     renderCurriculum();
 

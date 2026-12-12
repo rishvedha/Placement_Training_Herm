@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduKera | Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="home.html" class="logo">Edu<span>Kera</span></a>
+
+    <div class="search-bar">
+      <span class="search-icon" aria-hidden="true">&#128269;</span>
+      <input type="text" placeholder="Search for courses, skills, instructors..." />
+    </div>
+
+    <div class="profile">
+      <button class="profile-btn" id="profileBtn" title="Profile" type="button">D</button>
+
+      <div class="profile-menu" id="profileMenu">
+        <p class="profile-name">Donald Trump</p>
+        <p class="profile-email">donaldtrump@gmail.com</p>
+        <hr />
+        <a href="#">My Profile</a>
+        <a href="#">My Courses</a>
+        <a href="#">Settings</a>
+        <hr />
+        <a href="../login_page/index.html" class="logout">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Welcome back, Donald &#128075;</h1>
+    <p class="page-sub">Pick up right where you left off.</p>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p class="value">3</p>
+        <p class="label">Courses in Progress</p>
+      </div>
+      <div class="stat-card">
+        <p class="value">2</p>
+        <p class="label">Completed</p>
+      </div>
+      <div class="stat-card">
+        <p class="value">48h</p>
+        <p class="label">Hours Learned</p>
+      </div>
+      <div class="stat-card">
+        <p class="value">2</p>
+        <p class="label">Certificates</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">My Courses</h2>
+      <div class="course-grid">
+        <a class="course-card" href="#">
+          <div class="course-thumb thumb-1">&#128187;</div>
+          <div class="course-body">
+            <span class="badge badge-progress">In Progress</span>
+            <h3 class="course-title">Web Development Bootcamp</h3>
+            <p class="course-by">by Angela Yu</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
+            <p class="progress-text">65% complete</p>
+          </div>
+        </a>
+
+        <a class="course-card" href="../courses/index.html?course=python">
+          <div class="course-thumb thumb-2">&#128013;</div>
+          <div class="course-body">
+            <span class="badge badge-done">Completed</span>
+            <h3 class="course-title">Python for Beginners</h3>
+            <p class="course-by">by Jose Portilla</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            <p class="progress-text">100% complete</p>
+          </div>
+        </a>
+
+        <a class="course-card" href="#">
+          <div class="course-thumb thumb-3">&#127912;</div>
+          <div class="course-body">
+            <span class="badge badge-progress">In Progress</span>
+            <h3 class="course-title">UI/UX Design Fundamentals</h3>
+            <p class="course-by">by Google</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 30%;"></div></div>
+            <p class="progress-text">30% complete</p>
+          </div>
+        </a>
+
+        <a class="course-card" href="#">
+          <div class="course-thumb thumb-4">&#128202;</div>
+          <div class="course-body">
+            <span class="badge badge-done">Completed</span>
+            <h3 class="course-title">Data Analytics Basics</h3>
+            <p class="course-by">by IBM</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            <p class="progress-text">100% complete</p>
+          </div>
+        </a>
+
+        <a class="course-card" href="#">
+          <div class="course-thumb thumb-5">&#129302;</div>
+          <div class="course-body">
+            <span class="badge badge-progress">In Progress</span>
+            <h3 class="course-title">Intro to Machine Learning</h3>
+            <p class="course-by">by Andrew Ng</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 12%;"></div></div>
+            <p class="progress-text">12% complete</p>
+          </div>
+        </a>
+
+        <a class="course-card" href="#">
+          <div class="course-thumb thumb-6">&#9729;</div>
+          <div class="course-body">
+            <span class="badge badge-new">Not Started</span>
+            <h3 class="course-title">Cloud Computing Essentials</h3>
+            <p class="course-by">by AWS</p>
+            <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+            <p class="progress-text">0% complete</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+
+    profileBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      profileMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', function () {
+      profileMenu.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

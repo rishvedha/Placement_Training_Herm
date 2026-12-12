@@ -256,6 +256,31 @@
     background-color: #1D4ED8;
 }
 
+.curriculum-quiz.completed {
+    border-color: #BBF7D0;
+    background-color: #F0FDF4;
+}
+
+.quiz-status.completed {
+    margin-left: auto;
+    color: #15803D;
+    background-color: #DCFCE7;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.curriculum-quiz.completed .quiz-icon {
+    color: #15803D;
+    background-color: #DCFCE7;
+}
+
+.quiz-button:disabled {
+    opacity: 0.75;
+    cursor: default;
+}
+
 
 /* =========================================
    SCROLLBAR

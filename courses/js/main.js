@@ -17,6 +17,8 @@ const selectedCourseId = (
     params.get("course") || "python"
 ).toLowerCase();
 
+const videoUrlOverride = params.get("video") || "";
+
 const currentCourse = courseData[selectedCourseId];
 
 const lessonArea = document.getElementById("lesson-area");
@@ -75,15 +77,36 @@ function getSavedProgress() {
     try {
 
         const savedData = localStorage.getItem(storageKey);
+        const parsedData = savedData ? JSON.parse(savedData) : null;
 
-        return savedData
-            ? JSON.parse(savedData)
-            : {
+        if (!parsedData) {
+            return {
                 completedLessons: [],
                 quizPassed: false,
                 quizScore: null,
                 completionDate: null
             };
+        }
+
+        const validQuizScore = Number.isInteger(parsedData.quizScore)
+            ? parsedData.quizScore
+            : null;
+
+        const quizPassed =
+            parsedData.quizPassed === true &&
+            validQuizScore !== null &&
+            validQuizScore >= 3;
+
+        return {
+            completedLessons: Array.isArray(parsedData.completedLessons)
+                ? parsedData.completedLessons
+                : [],
+            quizPassed,
+            quizScore: quizPassed ? validQuizScore : null,
+            completionDate: quizPassed
+                ? (parsedData.completionDate || null)
+                : null
+        };
 
     } catch (error) {
 
@@ -296,6 +319,14 @@ function getYouTubeEmbedUrl(url) {
 
             }
 
+            // YouTube Live URL
+            if (!videoId && parsedUrl.pathname.startsWith("/live/")) {
+
+                videoId =
+                    parsedUrl.pathname.split("/")[2] || "";
+
+            }
+
         }
 
         if (!videoId) return "";
@@ -318,12 +349,56 @@ function getYouTubeEmbedUrl(url) {
 
 
 /* =========================================
+   11A. CONVERT VIMEO URL TO EMBED URL
+========================================= */
+
+function getVimeoEmbedUrl(url) {
+
+    if (!url) return "";
+
+    try {
+
+        const parsedUrl = new URL(url);
+        const hostname = parsedUrl.hostname.toLowerCase();
+
+        if (
+            hostname !== "vimeo.com" &&
+            hostname !== "www.vimeo.com" &&
+            hostname !== "player.vimeo.com"
+        ) {
+            return "";
+        }
+
+        if (parsedUrl.pathname.startsWith("/video/")) {
+            const videoId = parsedUrl.pathname.split("/")[2];
+            return /^[0-9]+$/.test(videoId)
+                ? `https://player.vimeo.com/video/${videoId}`
+                : "";
+        }
+
+        const videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
+
+        return /^[0-9]+$/.test(videoId)
+            ? `https://player.vimeo.com/video/${videoId}`
+            : "";
+
+    } catch (error) {
+
+        console.error("Invalid Vimeo URL:", error);
+        return "";
+
+    }
+
+}
+
+
+/* =========================================
    11. RENDER VIDEO PLAYER
 ========================================= */
 
 function renderVideo() {
 
-    const videoUrl = currentLesson.video || "";
+    const videoUrl = videoUrlOverride || currentLesson.video || "";
 
     // YouTube video
     if (
@@ -348,8 +423,7 @@ function renderVideo() {
                 <iframe
                     src="${embedUrl}"
                     title="${escapeHTML(currentLesson.title)}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share">
                 </iframe>
             </div>
         `;
@@ -359,13 +433,24 @@ function renderVideo() {
     // Vimeo video
     else if (videoUrl.includes("vimeo.com")) {
 
+        const embedUrl = getVimeoEmbedUrl(videoUrl);
+
+        if (!embedUrl) {
+            videoContainer.innerHTML = `
+                <div class="video-placeholder">
+                    <h2>${escapeHTML(currentLesson.title)}</h2>
+                    <p>Invalid Vimeo video URL.</p>
+                </div>
+            `;
+            return;
+        }
+
         videoContainer.innerHTML = `
             <div class="youtube-video-wrapper">
                 <iframe
-                    src="${videoUrl}"
+                    src="${embedUrl}"
                     title="${escapeHTML(currentLesson.title)}"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowfullscreen>
+                    allow="autoplay; fullscreen; picture-in-picture">
                 </iframe>
             </div>
         `;
@@ -716,9 +801,11 @@ function checkCertificateEligibility() {
     );
 
     const quizPassed =
-        progressData.quizPassed === true;
+        progressData.quizPassed === true &&
+        Number.isInteger(progressData.quizScore) &&
+        progressData.quizScore >= 3;
 
-    if (allLessonsCompleted && quizPassed) {
+    if (allLessonsCompleted === true && quizPassed === true) {
 
         if (!progressData.completionDate) {
 
@@ -797,6 +884,21 @@ function renderCertificateDetails() {
 ========================================= */
 
 function downloadCertificatePDF() {
+
+    const allLessonsCompleted = allLessons.every(lesson =>
+        progressData.completedLessons.includes(lesson.id)
+    );
+
+    if (
+        allLessonsCompleted !== true ||
+        progressData.quizPassed !== true ||
+        !Number.isInteger(progressData.quizScore) ||
+        progressData.quizScore < 3
+    ) {
+        alert("Complete every lesson and pass the final quiz to download the certificate.");
+        certificateSection.hidden = true;
+        return;
+    }
 
     if (!window.jspdf) {
 
@@ -918,22 +1020,13 @@ function downloadCertificatePDF() {
    22. DASHBOARD LINK
 ========================================= */
 
-// Temporary placeholder.
-// Connect the actual Dashboard path later.
+// Link back to the home dashboard.
 
 document
     .getElementById("dashboard-link")
     .addEventListener("click", function (event) {
 
-        if (this.getAttribute("href") === "#") {
-
-            event.preventDefault();
-
-            console.log(
-                "Dashboard navigation will be connected later."
-            );
-
-        }
+        // The anchor uses ../home/home.html.
 
     });
 
@@ -969,6 +1062,8 @@ window.courseLearning = {
 ========================================= */
 
 function initializeCoursePage() {
+
+    certificateSection.hidden = true;
 
     updateCourseHeader();
 

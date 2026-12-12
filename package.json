@@ -1,0 +1,35 @@
+{
+  "name": "pt_html",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishvedha/Placement_Training_Herm.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rishvedha/Placement_Training_Herm/issues"
+  },
+  "homepage": "https://github.com/rishvedha/Placement_Training_Herm#readme",
+  "dependencies": {
+    "canvg": "^4.0.3",
+    "dompurify": "^3.5.1",
+    "jspdf": "^4.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}

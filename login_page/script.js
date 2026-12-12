@@ -45,8 +45,7 @@ goToLogin.addEventListener("click", function(event) {
 // Login form submission
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
-
-    alert("Login form submitted successfully!");
+    window.location.href = "../home/home.html";
 });
 
 // Signup form submission
@@ -64,7 +63,7 @@ signupForm.addEventListener("submit", function(event) {
         return;
     }
 
-    alert("Account created successfully!");
+    window.location.href = "../home/home.html";
 });
 
 // Forgot password
